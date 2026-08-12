@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Clinic Setup</h1>
+  </div>
+</div>
+<div class="columns">
+  <section class="panel">
+    <div class="panel-title"><h2>Department</h2></div>
+    <form method="post" class="stacked-form">
+      <input type="hidden" name="action" value="department">
+      <label>Name <input class="form-control" name="name" required></label>
+      <label>Description <input class="form-control" name="description"></label>
+      <button class="btn btn-primary">Create department</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-title"><h2>Doctor</h2></div>
+    <form method="post" class="stacked-form">
+      <input type="hidden" name="action" value="doctor">
+      <label>Department <select class="form-control" name="department_id">{% for d in departments %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></label>
+      <label>Full name <input class="form-control" name="full_name" required></label>
+      <label>License number <input class="form-control" name="license_number"></label>
+      <button class="btn btn-primary">Create doctor</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-title"><h2>Schedule</h2></div>
+    <form method="post" class="stacked-form">
+      <input type="hidden" name="action" value="schedule">
+      <label>Doctor <select class="form-control" name="doctor_id">{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }}</option>{% endfor %}</select></label>
+      <label>Date <input class="form-control" name="schedule_date" type="date" required></label>
+      <label>Start <input class="form-control" name="start_time" type="time" required></label>
+      <label>End <input class="form-control" name="end_time" type="time" required></label>
+      <button class="btn btn-primary">Create schedule</button>
+    </form>
+  </section>
+</div>
+<section class="panel">
+  <div class="panel-title">
+    <h2>Active schedules</h2>
+    <span class="muted">{{ schedules|length }} slots</span>
+  </div>
+  <div class="table-responsive">
+  <table class="table table-hover data-table">
+    <tr><th>Date</th><th>Doctor</th><th>Start</th><th>End</th></tr>
+    {% for s in schedules %}
+    <tr><td>{{ s.schedule_date }}</td><td>{{ s.doctor_name }}</td><td>{{ s.start_time }}</td><td>{{ s.end_time }}</td></tr>
+    {% else %}
+    <tr><td colspan="4" class="empty">No schedules created.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

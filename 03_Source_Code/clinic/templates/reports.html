@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Manager</p>
+    <h1>Daily Report</h1>
+  </div>
+</div>
+<section class="panel">
+  <form class="report-filter" method="get"><label>Date <input class="form-control" name="date" type="date" value="{{ report_date }}"></label><button class="btn btn-primary">Run report</button></form>
+  <div class="metric-grid">
+    {% for status, total in counts.items() %}
+    <div class="metric">
+      <span>{{ status }}</span>
+      <strong>{{ total }}</strong>
+    </div>
+    {% endfor %}
+  </div>
+  <table class="table table-hover data-table compact">
+    <tr><th>Status</th><th>Total appointments</th></tr>
+    {% for status, total in counts.items() %}
+    <tr><td>{{ status }}</td><td>{{ total }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

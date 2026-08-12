@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Users</h1>
+  </div>
+</div>
+<section class="panel">
+  <div class="table-responsive">
+  <table class="table table-hover data-table">
+    <tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.username }}</td><td>{{ u.full_name }}</td><td><span class="label label-default">{{ u.role }}</span></td><td>{% if u.active %}<span class="status status-completed">Active</span>{% else %}<span class="status status-cancelled">Inactive</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

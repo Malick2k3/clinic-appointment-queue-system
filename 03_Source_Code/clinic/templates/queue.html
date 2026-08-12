@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">{% if doctor %}Doctor view{% else %}Front desk{% endif %}</p>
+    <h1>{% if doctor %}My Queue{% else %}Waiting Queue{% endif %}</h1>
+  </div>
+</div>
+<section class="panel">
+  <div class="table-responsive">
+  <table class="table table-hover data-table">
+    <tr><th>Patient</th><th>Reason</th><th>Checked in</th><th>Status</th><th>Consultation</th></tr>
+    {% for e in entries %}
+    <tr>
+      <td><strong>{{ e.patient_name }}</strong><span class="subtext">Queue #{{ e.id }}</span></td>
+      <td>{{ e.reason_for_visit }}</td>
+      <td>{{ e.checked_in_at }}</td>
+      <td><span class="status status-{{ e.status|lower }}">{{ e.status }}</span></td>
+      <td class="actions">
+        {% if current_user.role == "Doctor" and e.status == "Waiting" %}
+        <form method="post" action="{{ url_for('start_consultation', queue_id=e.id) }}"><button class="btn btn-sm btn-primary">Start</button></form>
+        {% endif %}
+        {% if current_user.role == "Doctor" and e.status == "InConsultation" %}
+        <form method="post" action="{{ url_for('complete_consultation', queue_id=e.id) }}">
+          <input class="form-control input-sm" name="notes" value="Consultation completed">
+          <select class="form-control input-sm" name="outcome"><option>Completed</option><option>FollowUpNeeded</option><option>Referred</option></select>
+          <button class="btn btn-sm btn-success">Complete</button>
+        </form>
+        {% elif current_user.role != "Doctor" %}
+        <span class="muted">Waiting for doctor</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="empty">No one is waiting right now.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}

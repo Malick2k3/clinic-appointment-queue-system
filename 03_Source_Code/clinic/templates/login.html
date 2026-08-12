@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-hero">
+    <span class="brand-mark large">CA</span>
+    <h1>Clinic Appointment and Queue System</h1>
+    <p>Sign in with a staff account</p>
+  </div>
+  <div class="panel login-panel">
+    <div>
+      <p class="eyebrow">Staff login</p>
+      <h2>Sign in</h2>
+    </div>
+    <form method="post" class="stacked-form">
+      <label>Username <input class="form-control" name="username" autocomplete="username" required></label>
+      <label>Password <input class="form-control" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    </form>
+    <div class="credential-list">
+      <div><strong>Administrator</strong><span>admin / admin</span></div>
+      <div><strong>Receptionist</strong><span>reception / reception</span></div>
+      <div><strong>Doctor</strong><span>doctor / doctor</span></div>
+      <div><strong>Manager</strong><span>manager / manager</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

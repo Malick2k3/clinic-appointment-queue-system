@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">{{ current_user.role }}</p>
+    <h1>Dashboard</h1>
+  </div>
+</div>
+<div class="quick-grid">
+  {% if current_user.role == "Receptionist" %}
+  <a class="tile" href="{{ url_for('patients') }}"><span class="tile-icon">01</span><strong>Patients</strong><span>Add a new patient or find someone already registered.</span></a>
+  <a class="tile primary" href="{{ url_for('appointments') }}"><span class="tile-icon">02</span><strong>Appointments</strong><span>Book a visit, move it, cancel it, or check the patient in.</span></a>
+  <a class="tile" href="{{ url_for('queue') }}"><span class="tile-icon">03</span><strong>Queue</strong><span>See who is waiting for the doctor.</span></a>
+  {% elif current_user.role == "Doctor" %}
+  <a class="tile primary" href="{{ url_for('queue') }}"><span class="tile-icon">01</span><strong>My queue</strong><span>Start the next visit and close it when consultation is done.</span></a>
+  {% elif current_user.role == "Manager" %}
+  <a class="tile primary" href="{{ url_for('reports') }}"><span class="tile-icon">01</span><strong>Daily report</strong><span>Check how many visits were booked, waiting, completed, or cancelled.</span></a>
+  {% elif current_user.role == "Administrator" %}
+  <a class="tile primary" href="{{ url_for('setup') }}"><span class="tile-icon">01</span><strong>Clinic setup</strong><span>Add departments, doctors, and available time slots.</span></a>
+  <a class="tile" href="{{ url_for('users') }}"><span class="tile-icon">02</span><strong>Users</strong><span>See staff accounts and their roles.</span></a>
+  <a class="tile" href="{{ url_for('audit') }}"><span class="tile-icon">03</span><strong>Audit log</strong><span>See who did what in the system.</span></a>
+  {% endif %}
+</div>
+{% endblock %}

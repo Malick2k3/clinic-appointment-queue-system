@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Clinic Queue System" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if current_user %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark">CA</span>
+        <span>
+          <strong>Clinic Appointments</strong>
+          <small>Patient queue system</small>
+        </span>
+      </a>
+      <nav class="side-nav">
+        <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span>Overview</span></a>
+        {% if current_user.role == "Receptionist" %}
+        <a class="{{ 'active' if request.endpoint == 'patients' else '' }}" href="{{ url_for('patients') }}"><span>Patients</span></a>
+        <a class="{{ 'active' if request.endpoint in ['appointments', 'check_in', 'cancel_appointment', 'reschedule_appointment'] else '' }}" href="{{ url_for('appointments') }}"><span>Appointments</span></a>
+        <a class="{{ 'active' if request.endpoint == 'queue' else '' }}" href="{{ url_for('queue') }}"><span>Queue</span></a>
+        {% endif %}
+        {% if current_user.role == "Doctor" %}
+        <a class="{{ 'active' if request.endpoint == 'queue' else '' }}" href="{{ url_for('queue') }}"><span>My Queue</span></a>
+        {% endif %}
+        {% if current_user.role == "Manager" %}
+        <a class="{{ 'active' if request.endpoint == 'reports' else '' }}" href="{{ url_for('reports') }}"><span>Reports</span></a>
+        {% endif %}
+        {% if current_user.role == "Administrator" %}
+        <a class="{{ 'active' if request.endpoint == 'setup' else '' }}" href="{{ url_for('setup') }}"><span>Setup</span></a>
+        <a class="{{ 'active' if request.endpoint == 'users' else '' }}" href="{{ url_for('users') }}"><span>Users</span></a>
+        <a class="{{ 'active' if request.endpoint == 'audit' else '' }}" href="{{ url_for('audit') }}"><span>Audit</span></a>
+        {% endif %}
+      </nav>
+      <div class="user-card">
+        <strong>{{ current_user.full_name }}</strong>
+        <span>{{ current_user.role }}</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </aside>
+    <main class="content">
+  {% else %}
+  <main class="auth-main">
+  {% endif %}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% if current_user %}
+  </div>
+  {% endif %}
+</body>
+</html>

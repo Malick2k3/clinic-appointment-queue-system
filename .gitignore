@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+*.db
+.venv/
+venv/
+instance/
+*.log
+*.tmp
+*.ndjson

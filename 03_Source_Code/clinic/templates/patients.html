@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Front desk</p>
+    <h1>Patients</h1>
+  </div>
+  <a class="btn btn-default" href="{{ url_for('appointments') }}">Book appointment</a>
+</div>
+<section class="panel">
+  <div class="panel-title"><h2>Register patient</h2></div>
+  <form method="post" class="form-grid">
+    <label>Full name <input class="form-control" name="full_name" required></label>
+    <label>Phone <input class="form-control" name="phone_number"></label>
+    <label>Date of birth <input class="form-control" name="date_of_birth" type="date"></label>
+    <label>Address <input class="form-control" name="address"></label>
+    <button class="btn btn-primary" type="submit">Save patient</button>
+  </form>
+</section>
+<section class="panel">
+  <div class="panel-title">
+    <h2>Patient records</h2>
+    <form class="inline-search" method="get"><input class="form-control" name="q" placeholder="Search patient" value="{{ request.args.get('q', '') }}"><button class="btn btn-default">Search</button></form>
+  </div>
+  <div class="table-responsive">
+  <table class="table table-hover data-table">
+    <tr><th>No.</th><th>Name</th><th>Phone</th><th>Date of birth</th><th>Address</th></tr>
+    {% for patient in patients %}
+    <tr><td>{{ patient.patient_number }}</td><td>{{ patient.full_name }}</td><td>{{ patient.phone_number }}</td><td>{{ patient.date_of_birth }}</td><td>{{ patient.address }}</td></tr>
+    {% else %}
+    <tr><td colspan="5" class="empty">No matching patients.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</section>
+{% endblock %}
