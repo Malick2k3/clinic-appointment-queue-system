@@ -1,0 +1,47 @@
+[
+  {
+    "Page": "Receptionist dashboard",
+    "Runs": 10,
+    "MinimumMs": 2.03,
+    "AverageMs": 3.14,
+    "MaximumMs": 5.07,
+    "ThresholdMs": 2000,
+    "Result": "Pass"
+  },
+  {
+    "Page": "Patient search",
+    "Runs": 10,
+    "MinimumMs": 23.83,
+    "AverageMs": 36.01,
+    "MaximumMs": 88.46,
+    "ThresholdMs": 2000,
+    "Result": "Pass"
+  },
+  {
+    "Page": "Appointment board",
+    "Runs": 10,
+    "MinimumMs": 43.22,
+    "AverageMs": 130.88,
+    "MaximumMs": 289.86,
+    "ThresholdMs": 2000,
+    "Result": "Pass"
+  },
+  {
+    "Page": "Front desk queue",
+    "Runs": 10,
+    "MinimumMs": 14.52,
+    "AverageMs": 26.12,
+    "MaximumMs": 60.59,
+    "ThresholdMs": 2000,
+    "Result": "Pass"
+  },
+  {
+    "Page": "Manager daily report",
+    "Runs": 10,
+    "MinimumMs": 10.63,
+    "AverageMs": 17.5,
+    "MaximumMs": 37.28,
+    "ThresholdMs": 3000,
+    "Result": "Pass"
+  }
+]

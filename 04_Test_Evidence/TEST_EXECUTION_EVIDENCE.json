@@ -1,0 +1,121 @@
+[
+  {
+    "test_id": "TC-01",
+    "scenario": "Anonymous user blocked",
+    "status": "Pass",
+    "detail": "302",
+    "linked": "NFR-SEC-01"
+  },
+  {
+    "test_id": "TC-02",
+    "scenario": "Receptionist cannot view administrator user accounts",
+    "status": "Pass",
+    "detail": "403",
+    "linked": "FR-02, BR-10"
+  },
+  {
+    "test_id": "TC-03",
+    "scenario": "Create department",
+    "status": "Pass",
+    "detail": "department form submitted",
+    "linked": "FR-03"
+  },
+  {
+    "test_id": "TC-04",
+    "scenario": "Create doctor",
+    "status": "Pass",
+    "detail": "doctor form submitted",
+    "linked": "FR-04"
+  },
+  {
+    "test_id": "TC-05",
+    "scenario": "Create valid schedule",
+    "status": "Pass",
+    "detail": "schedule form submitted",
+    "linked": "FR-05"
+  },
+  {
+    "test_id": "TC-06",
+    "scenario": "Register patient",
+    "status": "Pass",
+    "detail": "patient saved",
+    "linked": "FR-06"
+  },
+  {
+    "test_id": "TC-07",
+    "scenario": "Appointment form loads availability inputs",
+    "status": "Pass",
+    "detail": "form available",
+    "linked": "FR-09"
+  },
+  {
+    "test_id": "TC-08",
+    "scenario": "Book valid appointment",
+    "status": "Pass",
+    "detail": "appointment created",
+    "linked": "FR-10"
+  },
+  {
+    "test_id": "TC-09",
+    "scenario": "Reject double booking",
+    "status": "Pass",
+    "detail": "overlap rejected",
+    "linked": "FR-11, BR-02"
+  },
+  {
+    "test_id": "TC-12",
+    "scenario": "Check in scheduled patient",
+    "status": "Pass",
+    "detail": "checked in",
+    "linked": "FR-14, BR-03"
+  },
+  {
+    "test_id": "TC-13",
+    "scenario": "Queue entry created",
+    "status": "Pass",
+    "detail": "queue visible",
+    "linked": "FR-15, BR-06"
+  },
+  {
+    "test_id": "TC-10",
+    "scenario": "Reschedule before check-in",
+    "status": "Pass",
+    "detail": "rescheduled scheduled appointment",
+    "linked": "FR-12, BR-04"
+  },
+  {
+    "test_id": "TC-11",
+    "scenario": "Cancel before consultation",
+    "status": "Pass",
+    "detail": "cancelled scheduled appointment",
+    "linked": "FR-13, BR-05"
+  },
+  {
+    "test_id": "TC-14",
+    "scenario": "Start consultation",
+    "status": "Pass",
+    "detail": "started",
+    "linked": "FR-17, BR-07"
+  },
+  {
+    "test_id": "TC-15",
+    "scenario": "Complete consultation",
+    "status": "Pass",
+    "detail": "completed",
+    "linked": "FR-18, BR-08"
+  },
+  {
+    "test_id": "TC-16",
+    "scenario": "Generate daily report",
+    "status": "Pass",
+    "detail": "report rendered",
+    "linked": "FR-20"
+  },
+  {
+    "test_id": "TC-17",
+    "scenario": "Audit booking action",
+    "status": "Pass",
+    "detail": "audit contains booking",
+    "linked": "FR-22, NFR-AUD-01"
+  }
+]
